@@ -1,0 +1,2 @@
+# JustScanCode
+JS Barcode Scanner
