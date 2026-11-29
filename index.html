@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./node_modules/html5-qrcode/html5-qrcode.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>QR Code Scanner</h1>
+      <div id="reader"></div>
+      <div id="result"> </div>
+    </main>
+    <script>
+      const scanner = new Html5QrcodeScanner("reader", {
+        fps: 10,
+        qrbox: 250
+      });
+      scanner.render((decodedText) => {
+        document.getElementById("result").innerText = decodedText;
+      });
+
+      scanner.render(success, error);
+
+      function success(result) {
+        document.getElementById("result").innerHTML = `
+        <h2>Launched QRCode Scanner</h2>
+        <p><a href="${result}">${result}</a></p>
+        `;
+
+        scanner.clear();
+        document.getElementById("reader").remove();
+      }
+
+      function error(err) {
+        console.error(err);
+      }
+    </script>
+  </body>
+</html>
