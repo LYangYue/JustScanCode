@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="./node_modules/html5-qrcode/html5-qrcode.min.js"></script>
-  </head>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
   <body>
     <main>
-      <h1>QR Code Scanner</h1>
+      <h1>Test QR Code Scanner</h1>
+      <a href="https://www.npmjs.com/package/html5-qrcode">Original html5-qrcode</a>
       <div id="reader"></div>
       <div id="result"> </div>
     </main>
@@ -25,7 +26,7 @@
 
       function success(result) {
         document.getElementById("result").innerHTML = `
-        <h2>Launched QRCode Scanner</h2>
+        <h2>Testing QRCode Scanner from npm</h2>
         <p><a href="${result}">${result}</a></p>
         `;
 
